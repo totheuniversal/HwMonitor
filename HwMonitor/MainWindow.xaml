@@ -1,0 +1,170 @@
+<ui:FluentWindow x:Class="HwMonitor.MainWindow"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                 xmlns:local="clr-namespace:HwMonitor"
+                 Title="Hardware Monitor"
+                 Icon="pack://application:,,,/app.ico"
+                 Width="880" Height="420" MinWidth="720" MinHeight="380"
+                 WindowStartupLocation="CenterScreen"
+                 ExtendsContentIntoTitleBar="True"
+                 WindowBackdropType="Mica"
+                 WindowCornerPreference="Round">
+
+    <Window.Resources>
+        <local:TempToBrushConverter x:Key="TempBrush" />
+
+        <Style x:Key="CardTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="10,0,0,0" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+        </Style>
+        <Style x:Key="DeviceName" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Margin" Value="0,6,0,0" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+        </Style>
+        <Style x:Key="BigValue" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="44" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,10,0,6" />
+        </Style>
+        <Style x:Key="Label" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorTertiaryBrush}" />
+        </Style>
+        <Style x:Key="Value" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,2,0,0" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <ui:TitleBar Grid.Row="0" Title="Hardware Monitor" />
+
+        <!-- Cards -->
+        <Grid Grid.Row="1" Margin="16,8,16,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+
+            <!-- CPU -->
+            <ui:Card Grid.Column="0" Padding="18" VerticalAlignment="Stretch" VerticalContentAlignment="Top">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <ui:SymbolIcon Symbol="DeveloperBoard24" FontSize="22"
+                                       Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                        <TextBlock Text="CPU" Style="{StaticResource CardTitle}" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding CpuName}" ToolTip="{Binding CpuName}" Style="{StaticResource DeviceName}" />
+                    <TextBlock Text="{Binding CpuTemp}" Style="{StaticResource BigValue}"
+                               Foreground="{Binding CpuTempValue, Converter={StaticResource TempBrush}}" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition /><ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="Clock" Style="{StaticResource Label}" />
+                            <TextBlock Text="{Binding CpuClock}" Style="{StaticResource Value}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="Usage" Style="{StaticResource Label}" />
+                            <TextBlock Text="{Binding CpuLoadText}" Style="{StaticResource Value}" />
+                        </StackPanel>
+                    </Grid>
+                    <ProgressBar Margin="0,14,0,0" Height="6" Minimum="0" Maximum="100" Value="{Binding CpuLoad, Mode=OneWay}" />
+                </StackPanel>
+            </ui:Card>
+
+            <!-- GPU -->
+            <ui:Card Grid.Column="2" Padding="18" VerticalAlignment="Stretch" VerticalContentAlignment="Top">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <ui:SymbolIcon Symbol="Games24" FontSize="22"
+                                       Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                        <TextBlock Text="GPU" Style="{StaticResource CardTitle}" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding GpuName}" ToolTip="{Binding GpuName}" Style="{StaticResource DeviceName}" />
+                    <TextBlock Text="{Binding GpuTemp}" Style="{StaticResource BigValue}"
+                               Foreground="{Binding GpuTempValue, Converter={StaticResource TempBrush}}" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition /><ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="Clock" Style="{StaticResource Label}" />
+                            <TextBlock Text="{Binding GpuClock}" Style="{StaticResource Value}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="Usage" Style="{StaticResource Label}" />
+                            <TextBlock Text="{Binding GpuLoadText}" Style="{StaticResource Value}" />
+                        </StackPanel>
+                    </Grid>
+                    <ProgressBar Margin="0,14,0,0" Height="6" Minimum="0" Maximum="100" Value="{Binding GpuLoad, Mode=OneWay}" />
+                </StackPanel>
+            </ui:Card>
+
+            <!-- Network -->
+            <ui:Card Grid.Column="4" Padding="18" VerticalAlignment="Stretch" VerticalContentAlignment="Top">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <ui:SymbolIcon Symbol="Globe24" FontSize="22"
+                                       Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                        <TextBlock Text="Network" Style="{StaticResource CardTitle}" />
+                    </StackPanel>
+                    <TextBlock Text="All physical adapters" Style="{StaticResource DeviceName}" />
+
+                    <TextBlock Text="Download" Style="{StaticResource Label}" Margin="0,18,0,0" />
+                    <StackPanel Orientation="Horizontal">
+                        <ui:SymbolIcon Symbol="ArrowDown24" FontSize="22" Foreground="#6CCB5F" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding NetDown}" FontSize="32" FontWeight="SemiBold" Margin="6,0,6,0"
+                                   Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                        <TextBlock Text="MB/s" VerticalAlignment="Bottom" Margin="0,0,0,6" Style="{StaticResource Label}" />
+                    </StackPanel>
+
+                    <TextBlock Text="Upload" Style="{StaticResource Label}" Margin="0,12,0,0" />
+                    <StackPanel Orientation="Horizontal">
+                        <ui:SymbolIcon Symbol="ArrowUp24" FontSize="22" Foreground="#60CDFF" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding NetUp}" FontSize="32" FontWeight="SemiBold" Margin="6,0,6,0"
+                                   Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                        <TextBlock Text="MB/s" VerticalAlignment="Bottom" Margin="0,0,0,6" Style="{StaticResource Label}" />
+                    </StackPanel>
+                </StackPanel>
+            </ui:Card>
+        </Grid>
+
+        <!-- Footer -->
+        <Grid Grid.Row="2" Margin="18,0,18,14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="{Binding Status}" TextWrapping="Wrap" VerticalAlignment="Center" FontSize="12"
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="0,0,16,0">
+                <ui:ToggleSwitch x:Name="TaskbarSwitch" Content="Show in taskbar" Margin="0,0,16,0"
+                                 Checked="TaskbarSwitch_Changed" Unchecked="TaskbarSwitch_Changed" />
+                <ui:ToggleSwitch x:Name="TopmostSwitch" Content="Always on top"
+                                 Checked="TopmostSwitch_Changed" Unchecked="TopmostSwitch_Changed" />
+            </StackPanel>
+            <ui:Button Grid.Column="2" Content="Mini widget" Appearance="Primary"
+                       Icon="{ui:SymbolIcon Pin24}" Click="MiniWidget_Click" />
+        </Grid>
+    </Grid>
+</ui:FluentWindow>
