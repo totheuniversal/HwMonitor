@@ -1,14 +1,15 @@
 # Hardware Monitor
 
-A small Windows 10/11 app (C# / WPF, Fluent design) that shows live **CPU and GPU temperature, clock speed (GHz) and usage %**, plus **network download/upload (MB/s)**, refreshed every second.
+A small Windows 10/11 app (C# / WPF, Fluent design) that shows live **CPU and GPU temperature, clock speed (GHz) and usage %**, **RAM usage**, plus **network download/upload (MB/s)**, refreshed every second.
 
 ![Hardware Monitor readout in the Windows taskbar](docs/taskbar.png)
 
 ## Features
 - **In-taskbar readout**: two compact lines that sit in the taskbar, next to the weather / tray area. They match the taskbar colour and hide with it (auto-hide, full-screen games).
-- **Dashboard**: Fluent window (Mica, follows light/dark mode) with CPU, GPU and Network cards.
+- **Dashboard**: macOS 27-style "Liquid Glass" window with a translucent sidebar, traffic-light window buttons, ring gauges, 60-second usage and network graphs, and a Clear-to-Tinted glass slider. It follows Windows light/dark mode.
 - **Taskbar button badge**: the pinned icon shows CPU temperature, with CPU load as the progress fill.
 - **Mini widget**: optional always-on-top floating panel.
+- **Start with Windows**: a switch in the dashboard sidebar. It starts the app at sign-in with only the taskbar readout (no window, no UAC prompt), using a Task Scheduler task because the app needs administrator rights.
 - Picks the discrete GPU (NVIDIA / AMD) over integrated graphics, and counts only physical network adapters.
 
 ## Download
@@ -47,6 +48,8 @@ GitHub Actions (`.github/workflows/build.yml`) builds the exe on every push. Pus
 | `Services/HardwareService.cs` | CPU/GPU sensors via LibreHardwareMonitorLib |
 | `Services/CpuFallback.cs` | CPU clock and ACPI temperature from Windows counters when the driver is missing |
 | `Services/NetworkService.cs` | Network speed across physical adapters |
+| `Services/MemoryService.cs` | RAM in use / available (same numbers as Task Manager) |
+| `Services/AutoStart.cs` | Start with Windows (Task Scheduler task) |
 | `TaskbarWidget.xaml(.cs)` | Readout embedded in the Windows taskbar |
 | `MainWindow.xaml(.cs)` | Dashboard, update loop, taskbar badge |
 | `MiniWindow.xaml(.cs)` | Floating mini widget |

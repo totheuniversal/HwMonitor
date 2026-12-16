@@ -15,7 +15,7 @@ namespace HwMonitor;
 /// </summary>
 public partial class TaskbarWidget : Window
 {
-    private const double WidthDip = 256;
+    private const double WidthDip = 340;
 
     private readonly MainWindow _main;
     private readonly AppSettings _settings;
@@ -35,6 +35,9 @@ public partial class TaskbarWidget : Window
         _timer.Tick += (_, _) => OnTick();
         Closed += (_, _) => _timer.Stop();
     }
+
+    /// <summary>True once Explorer's taskbar exists (it may not yet right after sign-in).</summary>
+    public static bool TaskbarReady() => FindWindow("Shell_TrayWnd", null) != IntPtr.Zero;
 
     // ---------------- Embedding ----------------
     private void Embed()
@@ -194,6 +197,9 @@ public partial class TaskbarWidget : Window
     private void ResetPosition_Click(object sender, RoutedEventArgs e) => Nudge(-_settings.TaskbarOffset);
     private void HideWidget_Click(object sender, RoutedEventArgs e) => _main.SetTaskbarWidget(false);
     private void Exit_Click(object sender, RoutedEventArgs e) => _main.ExitApp();
+
+    private void Menu_Opened(object sender, RoutedEventArgs e) => AutoStartItem.IsChecked = _main.AutoStartOn;
+    private void AutoStart_Click(object sender, RoutedEventArgs e) => _main.SetAutoStart(AutoStartItem.IsChecked);
 
     private void Nudge(int dip)
     {

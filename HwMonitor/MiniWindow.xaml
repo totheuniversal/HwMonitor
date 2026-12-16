@@ -40,7 +40,7 @@
         </Border.Effect>
         <Grid>
             <Grid.RowDefinitions>
-                <RowDefinition /><RowDefinition /><RowDefinition />
+                <RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition />
             </Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
@@ -61,8 +61,15 @@
             <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding GpuLoadText}" Margin="0,4,0,0" />
             <TextBlock Grid.Row="1" Grid.Column="3" Text="{Binding GpuClock}" Margin="0,4,0,0" />
 
-            <TextBlock Grid.Row="2" Grid.Column="0" Text="NET" Style="{StaticResource Head}" Margin="0,4,10,0" />
-            <StackPanel Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="3" Orientation="Horizontal" Margin="0,4,0,0">
+            <TextBlock Grid.Row="2" Grid.Column="0" Text="RAM" Style="{StaticResource Head}" Margin="0,4,10,0" />
+            <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding RamLoadText}" FontWeight="SemiBold" Margin="0,4,0,0"
+                       Foreground="#FF9F0A" />
+            <TextBlock Grid.Row="2" Grid.Column="2" Grid.ColumnSpan="2" Margin="0,4,0,0">
+                <Run Text="{Binding RamUsed, Mode=OneWay}" /><Run Text=" / " Foreground="#9A9A9A" /><Run Text="{Binding RamTotal, Mode=OneWay}" Foreground="#9A9A9A" />
+            </TextBlock>
+
+            <TextBlock Grid.Row="3" Grid.Column="0" Text="NET" Style="{StaticResource Head}" Margin="0,4,10,0" />
+            <StackPanel Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3" Orientation="Horizontal" Margin="0,4,0,0">
                 <TextBlock Text="↓ " Foreground="#6CCB5F" />
                 <TextBlock Text="{Binding NetDown}" />
                 <TextBlock Text="   ↑ " Foreground="#60CDFF" />

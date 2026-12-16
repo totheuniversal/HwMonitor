@@ -22,8 +22,16 @@ public partial class App : Application
         }
 
         ShowSignal = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\HwMonitor.Show");
-        var main = new MainWindow();
+        // Started by "Start with Windows": only the taskbar readout, no dashboard window
+        bool startup = e.Args.Any(a => a.Equals(Services.AutoStart.StartupArg, StringComparison.OrdinalIgnoreCase));
+
+        var main = new MainWindow { StartHidden = startup };
         MainWindow = main;
+        if (startup)
+        {
+            main.ShowActivated = false;
+            main.WindowState = WindowState.Minimized;
+        }
         main.Show();
     }
 }

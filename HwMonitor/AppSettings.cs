@@ -11,6 +11,9 @@ public sealed class AppSettings
     /// <summary>Horizontal nudge of the taskbar widget in DIPs (negative = further left).</summary>
     public int TaskbarOffset { get; set; }
 
+    /// <summary>Dashboard "Liquid Glass" level: 0 = clear, 1 = fully tinted.</summary>
+    public double GlassLevel { get; set; } = 0.45;
+
     private static string FilePath => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "HwMonitor", "settings.json");
 

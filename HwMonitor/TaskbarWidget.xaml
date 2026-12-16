@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="HwMonitor Taskbar"
         WindowStyle="None" ResizeMode="NoResize" ShowInTaskbar="False" ShowActivated="False"
-        WindowStartupLocation="Manual" Left="-10000" Top="-10000" Width="256" Height="40"
+        WindowStartupLocation="Manual" Left="-10000" Top="-10000" Width="340" Height="40"
         Background="#202020" Foreground="White"
         FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="11.5"
         UseLayoutRounding="True" SnapsToDevicePixels="True"
@@ -23,12 +23,14 @@
     </Window.Resources>
 
     <Window.ContextMenu>
-        <ContextMenu>
+        <ContextMenu Opened="Menu_Opened">
             <MenuItem Header="Open dashboard" Click="OpenDashboard_Click" />
             <Separator />
             <MenuItem Header="Move left" Click="MoveLeft_Click" />
             <MenuItem Header="Move right" Click="MoveRight_Click" />
             <MenuItem Header="Reset position" Click="ResetPosition_Click" />
+            <Separator />
+            <MenuItem x:Name="AutoStartItem" Header="Start with Windows" IsCheckable="True" Click="AutoStart_Click" />
             <Separator />
             <MenuItem Header="Hide taskbar widget" Click="HideWidget_Click" />
             <MenuItem Header="Exit Hardware Monitor" Click="Exit_Click" />
@@ -43,7 +45,9 @@
             <ColumnDefinition Width="28" />   <!-- label -->
             <ColumnDefinition Width="42" />   <!-- temp -->
             <ColumnDefinition Width="32" />   <!-- usage -->
-            <ColumnDefinition Width="54" />   <!-- clock -->
+            <ColumnDefinition Width="56" />   <!-- clock -->
+            <ColumnDefinition Width="32" />   <!-- RAM label -->
+            <ColumnDefinition Width="52" />   <!-- RAM value -->
             <ColumnDefinition Width="14" />   <!-- arrow -->
             <ColumnDefinition Width="Auto" /> <!-- net -->
         </Grid.ColumnDefinitions>
@@ -52,8 +56,10 @@
         <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding CpuTemp}" FontWeight="SemiBold" />
         <TextBlock Grid.Row="0" Grid.Column="2" Text="{Binding CpuLoadText}" />
         <TextBlock Grid.Row="0" Grid.Column="3" Text="{Binding CpuClock}" />
-        <TextBlock Grid.Row="0" Grid.Column="4" Text="↑" Style="{StaticResource Dim}" />
-        <TextBlock Grid.Row="0" Grid.Column="5">
+        <TextBlock Grid.Row="0" Grid.Column="4" Text="RAM" Style="{StaticResource Dim}" />
+        <TextBlock Grid.Row="0" Grid.Column="5" Text="{Binding RamLoadText}" FontWeight="SemiBold" />
+        <TextBlock Grid.Row="0" Grid.Column="6" Text="↑" Style="{StaticResource Dim}" />
+        <TextBlock Grid.Row="0" Grid.Column="7">
             <Run Text="{Binding NetUp, Mode=OneWay}" /><Run Text=" MB/s" FontSize="10" />
         </TextBlock>
 
@@ -61,8 +67,9 @@
         <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding GpuTemp}" FontWeight="SemiBold" />
         <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding GpuLoadText}" />
         <TextBlock Grid.Row="1" Grid.Column="3" Text="{Binding GpuClock}" />
-        <TextBlock Grid.Row="1" Grid.Column="4" Text="↓" Style="{StaticResource Dim}" />
-        <TextBlock Grid.Row="1" Grid.Column="5">
+        <TextBlock Grid.Row="1" Grid.Column="5" Text="{Binding RamUsed}" />
+        <TextBlock Grid.Row="1" Grid.Column="6" Text="↓" Style="{StaticResource Dim}" />
+        <TextBlock Grid.Row="1" Grid.Column="7">
             <Run Text="{Binding NetDown, Mode=OneWay}" /><Run Text=" MB/s" FontSize="10" />
         </TextBlock>
     </Grid>
